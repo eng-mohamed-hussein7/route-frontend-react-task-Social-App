@@ -143,7 +143,7 @@ export default function LoginForm() {
         <button
           type="submit"
           disabled={!(formik.isValid && formik.dirty) || formik.isSubmitting}
-          className="btn disabled:cursor-not-allowed disabled:bg-linear-to-r disabled:from-gray-500 disabled:to-gray-400 w-full py-3 bg-linear-to-r to-blue-400 from-blue-600 text-white font-bold border-none"
+          className="form-btn"
         >
           {formik.isSubmitting ? (
             <>

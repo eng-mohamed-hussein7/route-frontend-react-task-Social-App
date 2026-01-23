@@ -94,9 +94,9 @@ export default function LeftSidebar() {
                 : "johndoe"}
             </p>
           </div>
-          <button className="size-10 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors duration-200 cursor-pointer">
+          <Link to="/settings" className="size-10 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors duration-200 cursor-pointer">
             <FontAwesomeIcon icon={faGear} />
-          </button>
+          </Link>
         </div>
 
         {/* User Bio */}

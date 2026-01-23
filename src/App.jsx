@@ -11,6 +11,7 @@ import PostDetails from "./pages/PostDetails/PostDetails";
 import UserInfoProvider from "./context/userInfo.context";
 import Profile from "./pages/Profile/Profile";
 import NotFound from "./pages/NotFound/NotFound";
+import Settings from "./pages/Settings/Settings";
 
 const queryClient = new QueryClient();
 function App() {
@@ -36,6 +37,14 @@ function App() {
       element: (
         <ProtectedRoute>
           <Profile />
+        </ProtectedRoute>
+      ),
+    },
+    {
+      path: "/settings",
+      element: (
+        <ProtectedRoute>
+          <Settings />
         </ProtectedRoute>
       ),
     },
