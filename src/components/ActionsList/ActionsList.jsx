@@ -17,7 +17,7 @@ export default function ActionsList({ isHidden = true, model, type }) {
       },
     };
     if (type === "post") {
-      options.url = `https://linked-posts.routemisr.com/posts/${model._id}`;
+      options.url = `https://linked-posts.routemisr.com/posts/${id}`;
       const { data } = await axios.request(options);
       if (data.message === "success") {
         Swal.fire({
@@ -32,7 +32,7 @@ export default function ActionsList({ isHidden = true, model, type }) {
     }
 
     if (type === "comment") {
-      options.url = `https://linked-posts.routemisr.com/comments/${model._id}`;
+      options.url = `https://linked-posts.routemisr.com/comments/${id}`;
       const { data } = await axios.request(options);
       if (data.message === "success") {
         Swal.fire({
@@ -75,7 +75,7 @@ export default function ActionsList({ isHidden = true, model, type }) {
                   confirmButtonText: "Yes, delete it!",
                 }).then((result) => {
                   if (result.isConfirmed) {
-                    HandelDelete(id, type);
+                    HandelDelete(model._id, type);
                   }
                 });
               }}
