@@ -61,7 +61,7 @@ export default function AuthHero() {
 
   return (
     <section
-      className="hero-section text-white min-h-screen bg-center bg-cover flex flex-col justify-between p-10"
+      className="hero-section text-white min-h-screen bg-center bg-cover flex flex-col justify-between p-10 hidden lg:block"
       style={{
         backgroundImage: `linear-gradient(#1447e6cc, #1447e6cc), url(${background})`,
       }}
