@@ -13,7 +13,6 @@ import { UserInfoContext } from './../../context/userInfo.context';
 export default function PostUpload({ GetAllPosts }) {
   
   const {userInfo} = useContext(UserInfoContext)
-  console.log(userInfo);
   
   const validationSchema = Yup.object({
     body: Yup.string()
@@ -92,7 +91,7 @@ export default function PostUpload({ GetAllPosts }) {
           <header className="flex items-center gap-2 mb-3">
             <div className="avatar rounded-full border-2 border-blue-300/20">
               <img
-                src={userInfo.photo}
+                src={userInfo?.photo}
                 alt="my profile image"
                 className="size-12 rounded-full"
               />

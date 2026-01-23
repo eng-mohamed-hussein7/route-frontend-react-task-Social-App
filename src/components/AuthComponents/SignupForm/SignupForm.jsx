@@ -69,9 +69,12 @@ export default function SignupForm() {
         setTimeout(() => {
           navigate("/login");
         }, 5000);
+      }else{
+        console.log(data.response);
+        toast.error(data.error);
       }
     } catch (ex) {
-      console.log(ex);
+      toast.error(ex.response.data.error);
     }
   }
 
