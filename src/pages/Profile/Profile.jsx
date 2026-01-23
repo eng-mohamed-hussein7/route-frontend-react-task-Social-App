@@ -4,10 +4,10 @@ import { AuthContext } from "./../../context/Auth.context";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import PostCard from "./../../components/PostCard/PostCard";
-import PostCardSkeleton from "./../../components/Skeleton/PostCardSkeleton";
 import Layout from "../../components/Layout/Layout";
 
 import ProfileInfo from "../../components/ProfileInfo/ProfileInfo";
+import LoadingScreen from './../../components/LoadingScreen/LoadingScreen';
 
 export default function Profile() {
   const { id } = useParams();
@@ -28,7 +28,7 @@ export default function Profile() {
     };
     return axios.request(options);
   }
-  if (isLoading) return <PostCardSkeleton />;
+  if (isLoading) return <LoadingScreen />;
   if (isError) return <h1>{error.message}</h1>;
 
   return (

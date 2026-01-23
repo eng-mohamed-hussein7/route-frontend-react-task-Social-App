@@ -1,24 +1,67 @@
 @import "tailwindcss";
 
-@theme{
-  --font-cairo: 'Cairo Variable', sans-serif;
-  --radius-circle : 50%
+@theme {
+  --font-cairo: "Cairo Variable", sans-serif;
+  --radius-circle: 50%;
+
+  /* Custom animations for loading screen */
+  --animate-spin-slow: spin-slow 3s linear infinite;
+  --animate-loading-bar: loading-bar 2s ease-in-out infinite;
+  --animate-float: float 3s ease-in-out infinite;
 }
 
-@layer base{
-  span, a, label {
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loading-bar {
+  0% {
+    width: 0%;
+    left: 0;
+  }
+  50% {
+    width: 70%;
+    left: 0;
+  }
+  100% {
+    width: 0%;
+    left: 100%;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-20px);
+    opacity: 1;
+  }
+}
+
+@layer base {
+  span,
+  a,
+  label {
     display: inline-block;
   }
 }
 
-@layer components{
-  .btn{
+@layer components {
+  .btn {
     @apply cursor-pointer px-4 py-2 rounded-xl space-x-1 border border-gray-400/30;
   }
-  .form-control{
+  .form-control {
     @apply px-4 py-3 pl-11 w-full rounded-xl bg-gray-100 focus:outline-none border border-gray-400/40 focus:border-blue-500 transition-colors duration-200;
   }
-  .form-btn{
-    @apply cursor-pointer px-4 py-2 rounded-xl space-x-1 border border-gray-400/30 disabled:cursor-not-allowed disabled:bg-linear-to-r disabled:from-gray-500 disabled:to-gray-400 w-full py-3 bg-linear-to-r to-blue-400 from-blue-600 text-white font-bold border-none
+  .form-btn {
+    @apply cursor-pointer px-4 py-2 rounded-xl space-x-1 border border-gray-400/30 disabled:cursor-not-allowed disabled:bg-linear-to-r disabled:from-gray-500 disabled:to-gray-400 w-full py-3 bg-linear-to-r to-blue-400 from-blue-600 text-white font-bold border-none;
   }
 }
