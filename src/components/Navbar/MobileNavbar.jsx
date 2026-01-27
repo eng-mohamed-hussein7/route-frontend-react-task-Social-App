@@ -17,10 +17,14 @@ import {
   faRightFromBracket,
 } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
+import { useContext } from "react";
+import { UserInfoContext } from "../../context/userInfo.context";
+import { Link } from "react-router";
 
 export default function MobileNavbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const { userInfo } = useContext(UserInfoContext);
 
   const navItems = [
     { icon: faHouse, label: "Home", active: true },
@@ -31,10 +35,10 @@ export default function MobileNavbar() {
   ];
 
   const menuItems = [
-    { icon: faUser, label: "My Profile" },
-    { icon: faBookmark, label: "Saved Posts" },
-    { icon: faGamepad, label: "Gaming" },
-    { icon: faGear, label: "Settings" },
+    { icon: faUser, label: "My Profile", path: `/profile/${userInfo?._id}` },
+    { icon: faBookmark, label: "Saved Posts", path: "#" },
+    { icon: faGamepad, label: "Gaming", path: "#" },
+    { icon: faGear, label: "Settings", path: "/settings" },
   ];
 
   return (
@@ -101,7 +105,7 @@ export default function MobileNavbar() {
 
       {/* Slide-out Menu */}
       <div
-        className={`lg:hidden fixed inset-0 z-40 transition-all duration-300 ${
+        className={`lg:hidden fixed inset-0 z-70 transition-all duration-300 ${
           isMenuOpen ? "visible" : "invisible"
         }`}
       >
@@ -123,18 +127,33 @@ export default function MobileNavbar() {
           <div className="p-5 border-b border-gray-100">
             <div className="flex items-center gap-3">
               <img
-                src="https://linked-posts.routemisr.com/uploads/default-profile.png"
+                src={
+                  userInfo
+                    ? userInfo.photo
+                    : "https://linked-posts.routemisr.com/uploads/default-profile.png"
+                }
                 alt="Profile"
                 className="size-14 rounded-full border-3 border-blue-400"
               />
+
               <div>
-                <h3 className="font-semibold text-gray-800">John Doe</h3>
-                <p className="text-sm text-gray-500">@johndoe</p>
+                <h3 className="font-semibold text-gray-800">
+                  {userInfo ? userInfo.name : "John Doe"}
+                </h3>
+                <p className="text-sm text-gray-500">
+                  @
+                  {userInfo
+                    ? userInfo.email.slice(0, userInfo.email.indexOf("@"))
+                    : "johndoe"}
+                </p>
               </div>
             </div>
-            <button className="w-full mt-4 py-2.5 bg-linear-to-r from-blue-500 to-blue-400 text-white rounded-xl font-medium hover:from-blue-600 hover:to-blue-500 transition-all duration-200 cursor-pointer">
+            <Link
+              to={`/profile/${userInfo?._id}`}
+              className="w-full mt-4 py-2.5 bg-linear-to-r from-blue-500 to-blue-400 text-white rounded-xl font-medium hover:from-blue-600 hover:to-blue-500 transition-all duration-200 cursor-pointer text-center"
+            >
               View Profile
-            </button>
+            </Link>
           </div>
 
           {/* Menu Items */}
@@ -142,15 +161,18 @@ export default function MobileNavbar() {
             <ul className="space-y-1">
               {menuItems.map((item, index) => (
                 <li key={index}>
-                  <a
-                    href="#"
+                  <Link
+                    to={item.path}
                     className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-gray-100 transition-all duration-200"
                   >
                     <span className="size-10 rounded-xl bg-gray-100 flex items-center justify-center">
-                      <FontAwesomeIcon icon={item.icon} className="text-gray-600" />
+                      <FontAwesomeIcon
+                        icon={item.icon}
+                        className="text-gray-600"
+                      />
                     </span>
                     <span className="font-medium">{item.label}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -159,15 +181,21 @@ export default function MobileNavbar() {
             <div className="border-t border-gray-100 my-4"></div>
 
             {/* Logout */}
-            <a
-              href="#"
-              className="flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition-all duration-200"
+            <button
+              onClick={() => {
+                localStorage.removeItem("token");
+                window.location.reload();
+              }}
+              className="flex items-center gap-3 px-4 py-3  w-full rounded-xl text-red-500 hover:bg-red-50 transition-all duration-200"
             >
               <span className="size-10 rounded-xl bg-red-50 flex items-center justify-center">
-                <FontAwesomeIcon icon={faRightFromBracket} className="text-red-500" />
+                <FontAwesomeIcon
+                  icon={faRightFromBracket}
+                  className="text-red-500"
+                />
               </span>
               <span className="font-medium">Sign Out</span>
-            </a>
+            </button>
           </nav>
         </div>
       </div>
