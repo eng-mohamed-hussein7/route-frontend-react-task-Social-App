@@ -88,7 +88,7 @@ export default function ProfileInfo() {
   return (
     <>
       <div className="user-Info mt-4 bg-white rounded-2xl shadow-lg">
-        <div className="flex flex-row-reverse *:grow pb-8 border-b border-gray-200 ">
+        <div className="flex flex-col *:grow pb-8 border-b border-gray-200 md:flex-row-reverse">
           <form
             className="profile-image flex flex-col items-center justify-center space-y-3"
             onSubmit={formik.handleSubmit}

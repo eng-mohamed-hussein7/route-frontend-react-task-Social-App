@@ -1,8 +1,5 @@
 import Feed from "../../components/Feed/Feed";
 import PostUpload from "../../components/PostUpload/PostUpload";
-import LeftSidebar from "../../components/Sidebar/LeftSidebar";
-import RightSidebar from "../../components/Sidebar/RightSidebar";
-import MobileNavbar from "../../components/Navbar/MobileNavbar";
 import { usePosts } from "../../hooks/usePosts";
 import Layout from "../../components/Layout/Layout";
 

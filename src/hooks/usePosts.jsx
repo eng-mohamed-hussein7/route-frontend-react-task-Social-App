@@ -15,7 +15,7 @@ export function usePosts() {
 
   function GetAllPosts() {
     const options = {
-      url: "https://linked-posts.routemisr.com/posts?limit=50&page=110",
+      url: "https://linked-posts.routemisr.com/posts?limit=50&page=114",
       method: "GET",
       headers: {
         token,
